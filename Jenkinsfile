@@ -10,13 +10,14 @@ pipeline {
                 checkout scm
             }
         }
-
-        stage('Build') {
-            steps {
-                echo 'Building Java Project'
-                bat 'mvn clean package'
-            }
-        }
+stage('Check Maven') {
+    steps {
+        bat 'echo %MAVEN_HOME%'
+        bat 'where mvn'
+        bat 'mvn -version'
+        bat 'java -version'
+    }
+}
 
         stage('Success') {
             steps {
