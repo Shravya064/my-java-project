@@ -1,4 +1,5 @@
 
+
 pipeline {
     agent any
 
@@ -13,7 +14,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Java Project'
-                sh 'mvn clean package'
+                bat 'mvn clean package'
             }
         }
 
